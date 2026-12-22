@@ -20,7 +20,7 @@ export function lowestPrice(product: Product): number {
 export const announcements = [
   "Discover Our Premium Cookie Collection",
   "Fresh Flavours. Beautifully Crafted.",
-  "Explore Our Special Cookie Bundles",
+  "Free Shipping on Orders Above ₹1,299",
 ];
 
 export interface CategoryInfo {
@@ -232,6 +232,10 @@ export const faqs: FaqGroup[] = [
       {
         q: "How long does delivery take?",
         a: "Deliveries within India may take 2–5 business days after shipping.",
+      },
+      {
+        q: "Do you offer free shipping?",
+        a: "Yes. Orders above ₹1,299 ship free within India. For smaller orders, the exact shipping charge is shown at checkout.",
       },
       {
         q: "Can I track my order?",

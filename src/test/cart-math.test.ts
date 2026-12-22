@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import { products } from "@/data/catalog";
-import { cartCount, cartSubtotal, resolveLines, savingPercent } from "@/lib/cart-math";
+import {
+  amountToFreeShipping,
+  cartCount,
+  cartSubtotal,
+  qualifiesForFreeShipping,
+  resolveLines,
+  savingPercent,
+} from "@/lib/cart-math";
 
 const ajwain = products.find((p) => p.slug === "ajwain-cookie");
 const heritage = products.find((p) => p.slug === "heritage-cookie-box");
@@ -32,5 +39,18 @@ describe("cart totals", () => {
   it("shows a saving only when the pack has a higher regular price", () => {
     expect(savingPercent({ id: "a", label: "500g", price: 361.25, compareAt: 425 })).toBe(15);
     expect(savingPercent({ id: "b", label: "120g", price: 120 })).toBeNull();
+  });
+});
+
+describe("free shipping", () => {
+  it("is free only for orders above ₹1,299", () => {
+    expect(qualifiesForFreeShipping(1299)).toBe(false);
+    expect(qualifiesForFreeShipping(1299.01)).toBe(true);
+    expect(qualifiesForFreeShipping(1300)).toBe(true);
+  });
+
+  it("tells the shopper how much more to spend", () => {
+    expect(amountToFreeShipping(1088)).toBe(211);
+    expect(amountToFreeShipping(1500)).toBe(0);
   });
 });

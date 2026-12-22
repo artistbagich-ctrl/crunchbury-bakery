@@ -35,7 +35,7 @@ export const policies: Record<string, Policy> = {
       {
         "heading": "Shipping Charges",
         "body": [
-          "Free Shipping: Get free standard shipping on orders with a minimum quantity of 3 items.",
+          "Free Shipping: Get free standard shipping on orders above ₹1,299.",
           "Note: Shipping charge may vary during promotions and discounts. Exact charges will be shown at checkout."
         ]
       },

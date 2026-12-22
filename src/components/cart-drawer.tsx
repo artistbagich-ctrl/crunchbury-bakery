@@ -1,10 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 
+import { FreeShippingNote } from "@/components/free-shipping-note";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { products } from "@/data/catalog";
-import { cartCount, cartSubtotal, resolveLines, type ResolvedLine } from "@/lib/cart-math";
+import {
+  cartCount,
+  cartSubtotal,
+  qualifiesForFreeShipping,
+  resolveLines,
+  type ResolvedLine,
+} from "@/lib/cart-math";
 import { formatINR } from "@/lib/format";
 import { removeLine, setCartOpen, setLineQty, useCartOpen, useShop } from "@/lib/shop-store";
 
@@ -107,12 +114,13 @@ export function CartDrawer() {
               ))}
             </ul>
             <div className="border-t border-border bg-card px-6 py-5">
-              <div className="flex items-baseline justify-between">
+              <FreeShippingNote subtotal={subtotal} />
+              <div className="mt-4 flex items-baseline justify-between">
                 <span className="font-bold uppercase tracking-wider">Subtotal</span>
                 <span className="text-2xl font-bold">{formatINR(subtotal)}</span>
               </div>
               <p className="mt-1 text-sm text-muted-foreground">
-                Shipping and taxes are calculated at checkout.
+                {qualifiesForFreeShipping(subtotal) ? "Free shipping applied." : "Shipping is calculated at checkout."}
               </p>
               <Button asChild size="lg" className="mt-4 w-full">
                 <Link to="/checkout" onClick={() => setCartOpen(false)}>

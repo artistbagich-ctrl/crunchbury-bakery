@@ -11,7 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BundlesRouteImport } from './routes/bundles'
+import { Route as CaresRouteImport } from './routes/cares'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as ValuesRouteImport } from './routes/values'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,9 +28,29 @@ const BundlesRoute = BundlesRouteImport.update({
   path: '/bundles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaresRoute = CaresRouteImport.update({
+  id: '/cares',
+  path: '/cares',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurStoryRoute = OurStoryRouteImport.update({
+  id: '/our-story',
+  path: '/our-story',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ValuesRoute = ValuesRouteImport.update({
+  id: '/values',
+  path: '/values',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductSlugRoute = ProductSlugRouteImport.update({
@@ -38,34 +62,75 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bundles': typeof BundlesRoute
+  '/cares': typeof CaresRoute
+  '/faq': typeof FaqRoute
+  '/our-story': typeof OurStoryRoute
   '/shop': typeof ShopRoute
+  '/values': typeof ValuesRoute
   '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bundles': typeof BundlesRoute
+  '/cares': typeof CaresRoute
+  '/faq': typeof FaqRoute
+  '/our-story': typeof OurStoryRoute
   '/shop': typeof ShopRoute
+  '/values': typeof ValuesRoute
   '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/bundles': typeof BundlesRoute
+  '/cares': typeof CaresRoute
+  '/faq': typeof FaqRoute
+  '/our-story': typeof OurStoryRoute
   '/shop': typeof ShopRoute
+  '/values': typeof ValuesRoute
   '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/bundles' | '/shop' | '/product/$slug'
+  fullPaths:
+    | '/'
+    | '/bundles'
+    | '/cares'
+    | '/faq'
+    | '/our-story'
+    | '/shop'
+    | '/values'
+    | '/product/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/bundles' | '/shop' | '/product/$slug'
-  id: '__root__' | '/' | '/bundles' | '/shop' | '/product/$slug'
+  to:
+    | '/'
+    | '/bundles'
+    | '/cares'
+    | '/faq'
+    | '/our-story'
+    | '/shop'
+    | '/values'
+    | '/product/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/bundles'
+    | '/cares'
+    | '/faq'
+    | '/our-story'
+    | '/shop'
+    | '/values'
+    | '/product/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BundlesRoute: typeof BundlesRoute
+  CaresRoute: typeof CaresRoute
+  FaqRoute: typeof FaqRoute
+  OurStoryRoute: typeof OurStoryRoute
   ShopRoute: typeof ShopRoute
+  ValuesRoute: typeof ValuesRoute
   ProductSlugRoute: typeof ProductSlugRoute
 }
 
@@ -85,11 +150,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BundlesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cares': {
+      id: '/cares'
+      path: '/cares'
+      fullPath: '/cares'
+      preLoaderRoute: typeof CaresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-story': {
+      id: '/our-story'
+      path: '/our-story'
+      fullPath: '/our-story'
+      preLoaderRoute: typeof OurStoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/values': {
+      id: '/values'
+      path: '/values'
+      fullPath: '/values'
+      preLoaderRoute: typeof ValuesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/product/$slug': {
@@ -105,7 +198,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BundlesRoute: BundlesRoute,
+  CaresRoute: CaresRoute,
+  FaqRoute: FaqRoute,
+  OurStoryRoute: OurStoryRoute,
   ShopRoute: ShopRoute,
+  ValuesRoute: ValuesRoute,
   ProductSlugRoute: ProductSlugRoute,
 }
 export const routeTree = rootRouteImport

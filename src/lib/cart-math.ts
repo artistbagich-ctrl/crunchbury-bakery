@@ -40,3 +40,15 @@ export function savingPercent(variant: Variant): number | null {
   if (!variant.compareAt || variant.compareAt <= variant.price) return null;
   return Math.round((1 - variant.price / variant.compareAt) * 100);
 }
+
+/** Orders above this amount ship free within India. */
+export const FREE_SHIPPING_ABOVE = 1299;
+
+export function qualifiesForFreeShipping(subtotal: number): boolean {
+  return subtotal > FREE_SHIPPING_ABOVE;
+}
+
+/** How much more to spend before shipping is free; 0 once it is. */
+export function amountToFreeShipping(subtotal: number): number {
+  return qualifiesForFreeShipping(subtotal) ? 0 : round2(FREE_SHIPPING_ABOVE - subtotal);
+}
